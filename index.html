@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestione Orari Dipendenti</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Barra Menu -->
+    <div class="menu-bar">
+        <div class="menu-item">
+            <label for="date-input-start">Data:</label>
+            <input type="date" id="date-input-start">
+            <span id="week-range"></span>
+        </div>
+        <button id="save-btn" class="menu-btn">Salva</button>
+        <button id="copy-btn" class="menu-btn">Copia</button>
+        <button id="reset-btn" class="menu-btn">Reset</button>
+        <button id="print-btn" class="menu-btn">Stampa</button>
+        <button id="info-btn" class="menu-btn">Informazioni</button>
+    </div>
+
+    <!-- Griglia Orari -->
+    <div class="grid-container">
+        <table id="timetable">
+            <thead>
+                <tr>
+                    <th>Dipendente</th>
+                    <th>Lunedì</th>
+                    <th>Martedì</th>
+                    <th>Mercoledì</th>
+                    <th>Giovedì</th>
+                    <th>Venerdì</th>
+                    <th>Sabato</th>
+                    <th>Domenica</th>
+                    <th>Totale</th>
+                </tr>
+            </thead>
+            <tbody id="timetable-body">
+                <!-- Le righe verranno generate dinamicamente -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Modale Copia Settimana -->
+    <div id="copy-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-copy">&times;</span>
+            <h2>Copia Settimana</h2>
+            <p>Seleziona la data della settimana in cui copiare i dati:</p>
+            <div class="copy-picker-container">
+                <input type="date" id="copy-target-date">
+            </div>
+            <div id="copy-target-info" style="margin: 15px 0; padding: 10px; background-color: #e8f4f8; border-radius: 4px; min-height: 40px; font-size: 14px;"></div>
+            <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                <button id="copy-cancel-btn" class="modal-btn modal-btn-cancel">Annulla</button>
+                <button id="copy-confirm-btn" class="modal-btn modal-btn-confirm">Conferma</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modale Informazioni -->
+    <div id="info-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Informazioni</h2>
+            <p><strong>Gestione Orari Dipendenti</strong></p>
+            <p>Versione 1.0</p>
+            <p>Sistema per la gestione degli orari di lavoro settimanali dei dipendenti.</p>
+            <h3>Istruzioni:</h3>
+            <ul>
+                <li>Clicca il pulsante 📅 per aprire il calendario e selezionare una data</li>
+                <li>I campi \"Da\" e \"A\" mostrano il lunedì e la domenica della settimana</li>
+                <li>Seleziona un dipendente dal menu a tendina</li>
+                <li>Inserisci gli orari di lavoro (formato HH:MM)</li>
+                <li>I totali vengono calcolati automaticamente</li>
+                <li>Usa \"Salva\" per salvare i dati (file AAAAss.json: anno + settimana)</li>
+                <li>Usa \"Stampa\" per generare un PDF</li>
+            </ul>
+            <h3>Funzioni aggiuntive:</h3>
+            <ul>
+                <li><strong>Copia</strong> - Copia i dati della settimana corrente in un'altra settimana. Seleziona la data target e i dati verranno copiati</li>
+                <li><strong>Reset</strong> - Pulisce tutti i dati della griglia degli orari attualmente visualizzati (richiede conferma)</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Dati dipendenti incorporati per evitare problemi CORS -->
+    <script type="application/json" id="dipendenti-data">
+    {
+      "dipendenti": [
+        "Alessia",
+        "Alessandro",
+        "Barbara",
+        "Carlo",
+        "Davide",
+        "Elena",
+        "Federico",
+        "Giulia",
+        "Luca",
+        "Maria",
+        "Nicola",
+        "Paolo",
+        "Roberto",
+        "Sara",
+        "Stefano"
+      ]
+    }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,344 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5;
+    padding: 20px;
+}
+
+/* Barra Menu */
+.menu-bar {
+    background-color: #2c3e50;
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.menu-item label {
+    color: white;
+    font-weight: 600;
+}
+
+/* Calendario nascosto */
+.hidden-date-picker {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    visibility: hidden;
+}
+
+#date-input-start {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    background-color: #e8f4f8;
+    color: #2c3e50;
+    cursor: pointer;
+}
+
+#date-input-start:focus {
+    outline: 1px solid #3498db;
+}
+
+#week-range {
+    margin-left: 15px;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    display: inline-block;
+    min-height: 20px;
+}
+
+.menu-btn {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.menu-btn:hover {
+    background-color: #2980b9;
+}
+
+#save-btn {
+    background-color: #27ae60;
+}
+
+#save-btn:hover {
+    background-color: #229954;
+}
+
+#copy-btn {
+    background-color: #e74c3c;
+}
+
+#copy-btn:hover {
+    background-color: #c0392b;
+}
+
+#reset-btn {
+    background-color: #95a5a6;
+}
+
+#reset-btn:hover {
+    background-color: #7f8c8d;
+}
+
+#print-btn {
+    background-color: #e67e22;
+}
+
+#print-btn:hover {
+    background-color: #d35400;
+}
+
+#info-btn {
+    background-color: #9b59b6;
+}
+
+#info-btn:hover {
+    background-color: #8e44ad;
+}
+
+/* Modale Copia */
+.copy-picker-container {
+    margin: 20px 0;
+    text-align: center;
+}
+
+#copy-target-date {
+    padding: 10px;
+    font-size: 16px;
+    border: 2px solid #3498db;
+    border-radius: 4px;
+    width: 200px;
+}
+
+.modal-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.modal-btn-cancel {
+    background-color: #95a5a6;
+    color: white;
+}
+
+.modal-btn-cancel:hover {
+    background-color: #7f8c8d;
+}
+
+.modal-btn-confirm {
+    background-color: #27ae60;
+    color: white;
+}
+
+.modal-btn-confirm:hover {
+    background-color: #229954;
+}
+
+.close-copy {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-copy:hover,
+.close-copy:focus {
+    color: black;
+}
+
+/* Griglia */
+.grid-container {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    overflow-x: auto;
+}
+
+#timetable {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1200px;
+}
+
+#timetable th {
+    background-color: #34495e;
+    color: white;
+    padding: 12px;
+    text-align: center;
+    font-weight: 600;
+    border: 1px solid #2c3e50;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+#timetable td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+    background-color: white;
+}
+
+.employee-cell {
+    min-width: 150px;
+}
+
+.employee-select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.day-cell {
+    min-width: 200px;
+}
+
+.time-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+}
+
+.time-pair {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    align-items: center;
+}
+
+.time-input {
+    width: 100px;
+    padding: 8px;
+    border: 2px solid #ddd;
+    border-radius: 3px;
+    font-size: 16px;
+    text-align: center;
+}
+
+.time-input.pair-first {
+    border-color: #27ae60;
+}
+
+.time-input.pair-second {
+    border-color: #3498db;
+}
+
+.time-input:focus {
+    outline: none;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+}
+
+.total-cell {
+    background-color: #f8f9fa;
+    font-weight: bold;
+    font-size: 16px;
+    color: #2c3e50;
+    min-width: 100px;
+}
+
+/* Modale */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+    background-color: white;
+    margin: 10% auto;
+    padding: 30px;
+    border-radius: 8px;
+    width: 80%;
+    max-width: 600px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover,
+.close:focus {
+    color: #000;
+}
+
+.modal-content h2 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+.modal-content h3 {
+    color: #34495e;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.modal-content p {
+    margin-bottom: 10px;
+    color: #555;
+}
+
+.modal-content ul {
+    margin-left: 20px;
+    color: #555;
+}
+
+.modal-content li {
+    margin-bottom: 5px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .menu-bar {
+        flex-wrap: wrap;
+    }
+    
+    .grid-container {
+        overflow-x: scroll;
+    }
+}
