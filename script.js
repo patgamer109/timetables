@@ -514,10 +514,10 @@ function printToPDF() {
     const doc = new jsPDF('l', 'mm', 'a4'); // landscape, millimetri, A4
 
     // Titolo
-    doc.setFontSize(18);
-    doc.text('Orario di Lavoro Dipendenti', 148, 15, { align: 'center' });
-    doc.setFontSize(12);
-    doc.text(`Anno: ${titleInfo.year} - Settimana: ${titleInfo.weekNumber} - Dal: ${titleInfo.mondayFormatted} - Al: ${titleInfo.sundayFormatted}`, 148, 22, { align: 'center' });
+    doc.setFontSize(19.8);
+    doc.text('Orario di Lavoro Dipendenti', 148, 10, { align: 'center' });
+    doc.setFontSize(13.2);
+    doc.text(`Anno: ${titleInfo.year} - Settimana: ${titleInfo.weekNumber} - Dal: ${titleInfo.mondayFormatted} - Al: ${titleInfo.sundayFormatted}`, 148, 17, { align: 'center' });
 
     // Prepara i dati per la tabella
     const tableData = [];
@@ -544,12 +544,7 @@ function printToPDF() {
                 }
             }
 
-            const dailyTotal = document.querySelector(
-                `.daily-total[data-row="${i}"][data-day="${day}"]`
-            );
-            const totalText = dailyTotal ? dailyTotal.textContent : '0:00';
-            
-            row.push(times.length > 0 ? times.join('\n') + `\n(${totalText})` : '-');
+            row.push(times.length > 0 ? times.join('\n') : '-');
         });
 
         const weeklyTotal = document.querySelector(`.total-cell[data-row="${i}"]`);
@@ -562,13 +557,22 @@ function printToPDF() {
     doc.autoTable({
         head: [headers],
         body: tableData,
-        startY: 30,
+        startY: 25,
+        margin: {
+            top: 19,
+            bottom: 19,
+            left: 9,
+            right: 9
+        },
         theme: 'grid',
         styles: {
-            fontSize: 8,
+            fontSize: 8.8,
             cellPadding: 2,
             valign: 'middle',
             halign: 'center'
+        },
+        bodyStyles: {
+            fontSize: 9.68
         },
         headStyles: {
             fillColor: [52, 73, 94],
@@ -576,7 +580,7 @@ function printToPDF() {
             fontStyle: 'bold'
         },
         columnStyles: {
-            0: { cellWidth: 30, halign: 'left' },
+            0: { cellWidth: 30, halign: 'left', fontStyle: 'bold' },
             8: { fillColor: [248, 249, 250], fontStyle: 'bold' }
         }
     });
